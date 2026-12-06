@@ -1,1 +1,728 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استبانة إلكترونية: التحول الرقمي وأثره في الأداء المؤسسي</title>
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --bg: #f4f7f5;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --text-muted: #4b5563;
+    --border: #d1d5db;
+    --error: #dc2626;
+    --success: #059669;
+  }
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px 12px;
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 28px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .header-card .uni-info {
+    font-size: 0.95rem;
+    opacity: 0.92;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .header-card h1 {
+    font-size: 1.45rem;
+    margin: 12px 0 8px;
+    line-height: 1.4;
+  }
+  .header-card .researcher {
+    font-size: 0.95rem;
+    background: rgba(255,255,255,0.14);
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-top: 4px solid var(--primary);
+  }
+  .intro-text {
+    font-size: 0.98rem;
+    color: var(--text);
+    text-align: justify;
+  }
+  .section-title {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 6px;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px;
+  }
+  .dim-header {
+    background: #eef5f0;
+    border-right: 4px solid var(--primary-light);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .dim-header h3 {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: 1.1rem;
+  }
+  .dim-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .demo-group {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #e5e7eb;
+  }
+  .demo-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .demo-label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .req {
+    color: var(--error);
+    margin-right: 4px;
+  }
+  .radio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .radio-option {
+    display: flex;
+    align-items: center;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .radio-option:hover {
+    background: #eef5f0;
+    border-color: var(--primary-light);
+  }
+  .radio-option input[type="radio"] {
+    margin-left: 10px;
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+  }
+  .likert-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .item-row {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .item-row:nth-child(even) {
+    background: #fafafa;
+  }
+  .item-row.unanswered {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+  }
+  .item-text {
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .item-code {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 700;
+  }
+  .likert-options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .likert-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    background: #fff;
+    transition: all 0.15s;
+  }
+  .likert-btn:hover {
+    border-color: var(--primary-light);
+    background: #f0fdf4;
+  }
+  .likert-btn input {
+    margin-bottom: 4px;
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+  }
+  .likert-btn:has(input:checked) {
+    background: #dcfce7;
+    border-color: var(--primary);
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .progress-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-light);
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  button:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-secondary {
+    background: #0284c7;
+    color: #fff;
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .status-box {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .status-box.error {
+    display: block;
+    background: #fef2f2;
+    color: var(--error);
+    border: 1px solid #fecaca;
+  }
+  .status-box.success {
+    display: block;
+    background: #ecfdf5;
+    color: var(--success);
+    border: 1px solid #a7f3d0;
+  }
+  @media (max-width: 640px) {
+    .likert-options {
+      grid-template-columns: 1fr;
+    }
+    .likert-btn {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 8px 12px;
+      gap: 10px;
+    }
+    .likert-btn input {
+      margin-bottom: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="uni-info">
+      الجمهورية اليمنية &bull; جامعة تعز<br>
+      نيابة الدراسات العليا والبحث العلمي &bull; مركز الدراسات العليا - ماجستير إدارة الأعمال (EMBA)
+    </div>
+    <h1>استبانة دراسة علمية بعنوان:<br>«التحول الرقمي وأثره في الأداء المؤسسي: دراسة ميدانية على فرع مكتب الصناعة والتجارة بمديرية المعافر - محافظة تعز»</h1>
+    <div class="researcher">الباحث: عبدالولي أحمد سلمان أحمد الجبزي</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <span class="progress-text" id="progressLabel">نسبة الإنجاز: 0% (0 / 54)</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="card intro-text">
+    <p><strong>الأخ/ت الفاضل/ة الموظف/ة بفرع مكتب الصناعة والتجارة بمديرية المعافر المحترم/ة،،،</strong></p>
+    <p>السلام عليكم ورحمة الله وبركاته،،، وبعد:</p>
+    <p>يقوم الباحث بإجراء دراسة علمية ميدانية بعنوان: <strong>«التحول الرقمي وأثره في الأداء المؤسسي: دراسة ميدانية على فرع مكتب الصناعة والتجارة بمديرية المعافر - محافظة تعز»</strong>، وذلك استيفاءً لمتطلبات نيل درجة الماجستير التنفيذي في إدارة الأعمال (EMBA) من مركز الدراسات العليا بجامعة تعز. ونظراً لخبرتكم العملية ومعايشتكم المباشرة لواقع العمل الإداري والرقابي والخدمي في الفرع، فقد تم تصميم هذه الاستبانة لاستطلاع آرائكم وتقديراتكم الموضوعية حول واقع أبعاد التحول الرقمي ومستوى الأداء المؤسسي في الفرع.</p>
+    <p>يرجى التكرم بقراءة فقرات الاستبانة بعناية واختيار الإجابة التي تعبر بدقة عن رأيكم الفعلي وفق مقياس ليكرت الخماسي، علماً بأن جميع البيانات ستُعامل بسرية تامة ولن تُستخدم إلا لأغراض البحث العلمي فقط، ولا داعي لذكر الاسم.</p>
+    <p style="margin-bottom:0;"><strong>شاكرين ومقدرين حسن تعاونكم واهتمامكم،،،</strong></p>
+  </div>
+
+  <form id="surveyForm" novalidate>
+    <div class="card">
+      <h2 class="section-title">القسم الأول: البيانات الديموغرافية والوظيفية للمستجيب</h2>
+
+      <div class="demo-group" data-q="age">
+        <span class="demo-label">1. الفئة العمرية:<span class="req">*</span></span>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="age" value="من 25 إلى 30 سنة"> من 25 إلى 30 سنة</label>
+          <label class="radio-option"><input type="radio" name="age" value="من 30 إلى أقل من 40 سنة"> من 30 إلى أقل من 40 سنة</label>
+          <label class="radio-option"><input type="radio" name="age" value="من 40 إلى أقل من 50 سنة"> من 40 إلى أقل من 50 سنة</label>
+          <label class="radio-option"><input type="radio" name="age" value="50 سنة فأكثر"> 50 سنة فأكثر</label>
+        </div>
+      </div>
+
+      <div class="demo-group" data-q="qualification">
+        <span class="demo-label">2. المؤهل العلمي:<span class="req">*</span></span>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="qualification" value="ثانوية عامة فأقل"> ثانوية عامة فأقل</label>
+          <label class="radio-option"><input type="radio" name="qualification" value="دبلوم متوسط / تقني"> دبلوم متوسط / تقني</label>
+          <label class="radio-option"><input type="radio" name="qualification" value="بكالوريوس"> بكالوريوس</label>
+          <label class="radio-option"><input type="radio" name="qualification" value="دراسات عليا (ماجستير / دكتوراه)"> دراسات عليا (ماجستير / دكتوراه)</label>
+        </div>
+      </div>
+
+      <div class="demo-group" data-q="experience">
+        <span class="demo-label">3. سنوات الخبرة الوظيفية:<span class="req">*</span></span>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="experience" value="أقل من 5 سنوات"> أقل من 5 سنوات</label>
+          <label class="radio-option"><input type="radio" name="experience" value="من 5 إلى أقل من 10 سنوات"> من 5 إلى أقل من 10 سنوات</label>
+          <label class="radio-option"><input type="radio" name="experience" value="من 10 إلى أقل من 15 سنة"> من 10 إلى أقل من 15 سنة</label>
+          <label class="radio-option"><input type="radio" name="experience" value="15 سنة فأكثر"> 15 سنة فأكثر</label>
+        </div>
+      </div>
+
+      <div class="demo-group" data-q="job_title">
+        <span class="demo-label">4. المسمى الوظيفي الحالي:<span class="req">*</span></span>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="job_title" value="مدير فرع / نائب مدير"> مدير فرع / نائب مدير</label>
+          <label class="radio-option"><input type="radio" name="job_title" value="رئيس قسم / مشرف وحدة"> رئيس قسم / مشرف وحدة</label>
+          <label class="radio-option"><input type="radio" name="job_title" value="مفتش ميداني / رقابي"> مفتش ميداني / رقابي</label>
+          <label class="radio-option"><input type="radio" name="job_title" value="موظف إداري / فني / سكرتارية"> موظف إداري / فني / سكرتارية</label>
+        </div>
+      </div>
+
+      <div class="demo-group" data-q="computer_literacy">
+        <span class="demo-label">5. مستوى الإلمام بالحاسوب:<span class="req">*</span></span>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="computer_literacy" value="مبتدئ"> مبتدئ</label>
+          <label class="radio-option"><input type="radio" name="computer_literacy" value="متوسط"> متوسط</label>
+          <label class="radio-option"><input type="radio" name="computer_literacy" value="جيد"> جيد</label>
+          <label class="radio-option"><input type="radio" name="computer_literacy" value="متقدم"> متقدم</label>
+        </div>
+      </div>
+
+      <div class="demo-group" data-q="gender">
+        <span class="demo-label">6. الجنس:<span class="req">*</span></span>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="gender" value="ذكر"> ذكر</label>
+          <label class="radio-option"><input type="radio" name="gender" value="أنثى"> أنثى</label>
+        </div>
+      </div>
+    </div>
+
+    <div id="dynamic-sections"></div>
+
+    <div class="card">
+      <div class="actions">
+        <button type="button" id="submitBtn" class="btn-primary" onclick="submitSurvey()">إرسال الاستجابة إلى السجل السحابي</button>
+        <button type="button" class="btn-secondary" onclick="exportCSV()">تصدير النسخة الاحتياطية (CSV)</button>
+        <button type="button" class="btn-outline" onclick="resetFormOnly()">تفريغ النموذج</button>
+      </div>
+      <div id="statusBox" class="status-box"></div>
+      <p id="savedCountInfo" style="text-align:center; font-size:0.9rem; color:var(--text-muted); margin-top:12px;">
+        الاستجابات المرسلة من هذا الجهاز: <strong>0</strong>
+      </p>
+    </div>
+  </form>
+</div>
+
+<script>
+const CLOUD_ENDPOINT_URL = "";
+
+const surveyData = [
+  {
+    sectionTitle: "القسم الثاني: محاور المتغير المستقل (التحول الرقمي)",
+    dimensions: [
+      {
+        title: "البُعد الأول: البنية التحتية الرقمية (Digital Infrastructure)",
+        desc: "يقيس هذا البُعد مدى توافر الأجهزة الحاسوبية، والماسحات والطابعات، وشبكات الاتصال والإنترنت، وقواعد البيانات، ومصادر الطاقة البديلة اللازمة لتشغيل الأعمال الإدارية والرقابية في فرع مكتب الصناعة والتجارة بمديرية المعافر.",
+        items: [
+          { code: "DI1", text: "يتوافر في فرع المكتب عدد كافٍ من أجهزة الحاسوب الحديثة لتلبية احتياجات العمل الإداري والرقابي." },
+          { code: "DI2", text: "تتوفر في الفرع ملحقات تقنية مساندة (طابعات، ماسحات ضوئية) تعمل بكفاءة لتوثيق المعاملات والمحاضر." },
+          { code: "DI3", text: "يتوفر اتصال بالإنترنت في مقر الفرع بسرعة واستقرار مناسبين لإنجاز المراسلات والتقارير الإلكترونية." },
+          { code: "DI4", text: "تمتلك أقسام الفرع شبكات اتصال داخلية أو وسائل ربط إلكتروني تتيح تبادل البيانات بين الموظفين بسهولة." },
+          { code: "DI5", text: "تتوفر في الفرع برمجيات وتطبيقات مكتبية وقواعد بيانات محدثة تلائم طبيعة العمل التجاري والتمويني." },
+          { code: "DI6", text: "تتوفر في الفرع حلول طاقة بديلة (طاقة شمسية / بطاريات) وأنظمة حماية تضمن استمرارية تشغيل الأجهزة والبيانات." }
+        ]
+      },
+      {
+        title: "البُعد الثاني: أتمتة العمليات والخدمات الرقمية (Process & Service Automation)",
+        desc: "يقيس هذا البُعد مدى اعتماد الفرع على النماذج والسجلات الإلكترونية في قيد المنشآت التجارية، وتوثيق حملات الرقابة وضبط الأسعار، وتبسيط إجراءات المراجعين ورفع التقارير إلكترونياً للإدارة العامة بتعز.",
+        items: [
+          { code: "PA1", text: "يعتمد الفرع على سجلات وقواعد بيانات إلكترونية لقيد وتحديث بيانات المنشآت التجارية والصناعية في المديرية." },
+          { code: "PA2", text: "يتم توثيق نتائج حملات التفتيش الميداني وضبط الأسعار والمخالفات التموينية باستخدام نماذج رقمية منظمة." },
+          { code: "PA3", text: "تُستخدم الوسائل الإلكترونية في أرشفة الوثائق والمراسلات الرسمية للفرع بدلاً من الاقتصار على الملفات الورقية." },
+          { code: "PA4", text: "تُرفع التقارير الدورية والطارئة من فرع المديرية إلى مكتب الصناعة والتجارة بالمحافظة عبر قنوات إلكترونية سريعة." },
+          { code: "PA5", text: "تُسهم الإجراءات الرقمية المتاحة في تبسيط خطوات استخراج التراخيص والسجلات وتجديدها للتجار والمستفيدين." },
+          { code: "PA6", text: "تُتيح القنوات الرقمية (مثل مجموعات التواصل الرسمية أو النماذج الإلكترونية) استقبال بلاغات المستهلكين والتفاعل معها." }
+        ]
+      },
+      {
+        title: "البُعد الثالث: الكفاءات الرقمية للعاملين (Employees' Digital Competencies)",
+        desc: "يقيس هذا البُعد مستوى إلمام موظفي ومفتشي فرع مكتب الصناعة والتجارة بمديرية المعافر باستخدام الحاسوب وتطبيقات الأرشفة وقواعد البيانات والأنظمة الرقمية، وقدرتهم على توظيفها في إنجاز مهامهم اليومية.",
+        items: [
+          { code: "DC1", text: "يمتلك العاملون في الفرع المهارات الأساسية اللازمة لاستخدام أجهزة الحاسوب وبرامج معالجة النصوص والجداول الإلكترونية." },
+          { code: "DC2", text: "يجيد الموظفون والمفتشون التعامل مع تطبيقات إدخال البيانات والأرشفة الرقمية واسترجاع المعلومات عند الحاجة." },
+          { code: "DC3", text: "يمتلك كادر الفرع القدرة على استخدام البريد الإلكتروني وتطبيقات التراسل الرقمي في إنجاز المهام والتنسيق الرسمي." },
+          { code: "DC4", text: "يستطيع العاملون في الفرع التعامل مع الأعطال التقنية البسيطة أو طلب الدعم الفني دون تعطيل سير العمل." },
+          { code: "DC5", text: "يلتزم الموظفون بقواعد أمن المعلومات وحماية سرية بيانات التجار والمخالفات أثناء تداولها إلكترونياً." },
+          { code: "DC6", text: "يُبدي العاملون استعداداً ذاتياً لتطوير مهاراتهم الرقمية ومواكبة التطبيقات الحديثة في العمل الإداري والرقابي." }
+        ]
+      },
+      {
+        title: "البُعد الرابع: البيئة المؤسسية والثقافة الرقمية (Institutional Environment & Digital Culture)",
+        desc: "يقيس هذا البُعد مدى توافر الدعم القيادي والتنظيمي والحوافز والتدريب المستمر وثقافة تقبل التقنية واتخاذ القرار المبني على البيانات داخل فرع مكتب الصناعة والتجارة بمديرية المعافر.",
+        items: [
+          { code: "EC1", text: "تشجع إدارة الفرع العاملين على توظيف الأدوات والتقنيات الرقمية في إنجاز المعاملات الإدارية والرقابية." },
+          { code: "EC2", text: "تعتمد قيادة الفرع على البيانات والتقارير الرقمية الموثقة عند اتخاذ القرارات وتوجيه الحملات التفتيشية." },
+          { code: "EC3", text: "تتوفر لوائح وتعليمات تنظيمية واضحة تنظم الانتقال التدريجي من العمل الورقي إلى العمل الإلكتروني في الفرع." },
+          { code: "EC4", text: "تسود بين موظفي الفرع ثقافة إيجابية تتقبل التغيير التقني وتقلل من مقاومة الأساليب الإلكترونية الحديثة." },
+          { code: "EC5", text: "يُنسق الفرع مع الإدارة العامة بالمحافظة والجهات ذات العلاقة لتنفيذ برامج تدريبية ترفع الكفاءة الرقمية للعاملين." },
+          { code: "EC6", text: "تُقدم إدارة الفرع الدعم المعنوي والحوافز التقديرية للموظفين المتميزين في استخدام التقنيات وتطوير أساليب العمل." }
+        ]
+      }
+    ]
+  },
+  {
+    sectionTitle: "القسم الثالث: محاور المتغير التابع (الأداء المؤسسي)",
+    dimensions: [
+      {
+        title: "البُعد الأول: الكفاءة التشغيلية (Operational Efficiency)",
+        desc: "يقيس هذا البُعد قدرة فرع مكتب الصناعة والتجارة بمديرية المعافر على إنجاز المعاملات الإدارية وتوثيق الحملات التفتيشية وإعداد التقارير بأقل وقت وجهد وتكلفة ورقية وتشغيلية.",
+        items: [
+          { code: "OE1", text: "يُنجز الفرع المعاملات الإدارية وطلبات التجار والمراجعين في وقت قياسي دون تأخير غير مبرر." },
+          { code: "OE2", text: "يُوظف الفرع الموارد المادية والبشرية المتاحة بكفاءة عالية لتغطية الأسواق والمناطق التجارية في المديرية." },
+          { code: "OE3", text: "يُقلل استخدام الوسائل الإلكترونية من تكاليف القرطاسية والطباعة الورقية والجهد المبذول في البحث داخل السجلات." },
+          { code: "OE4", text: "تتسم عملية إعداد وتجميع التقارير الرقابية والإحصائية الدورية في الفرع بالسرعة وانخفاض الأخطاء الكتابية." },
+          { code: "OE5", text: "ينجح الفرع في تنسيق جولات التفتيش الميداني بما يقلل من الازدواجية ويوفر الوقت والجهد على المفتشين." },
+          { code: "OE6", text: "يتمتع الفرع بقدرة عالية على استرجاع البيانات السابقة للمنشآت التجارية والمخالفات خلال دقائق معدودة." }
+        ]
+      },
+      {
+        title: "البُعد الثاني: الفعالية التنظيمية (Organizational Effectiveness)",
+        desc: "يقيس هذا البُعد مدى تحقيق فرع مكتب الصناعة والتجارة بمديرية المعافر لأهدافه الرقابية والتموينية في ضبط الأسعار، ومكافحة الغش التجاري، واستكمال قيد الأنشطة التجارية في المديرية وفق اللوائح النافذة.",
+        items: [
+          { code: "OG1", text: "يحقق الفرع أهدافه التشغيلية والرقابية المرسومة في خطط العمل السنوية والشهرية بدرجة عالية." },
+          { code: "OG2", text: "ينجح الفرع في ضبط استقرار الأسعار ومراقبة التزام المحال التجارية بالقوائم السعرية المعتمدة في المديرية." },
+          { code: "OG3", text: "يؤدي الفرع دوراً فعالاً في مكافحة الغش التجاري وضبط السلع منتهية الصلاحية أو المخالفة للمواصفات." },
+          { code: "OG4", text: "يتمكن الفرع من حصر وقيد الأنشطة والمنشآت التجارية والصناعية المستجدة في المديرية بصورة منتظمة." },
+          { code: "OG5", text: "يستجيب الفرع بسرعة ومرونة للمتغيرات الطارئة في الأسواق المحلية والأزمات التموينية بالمديرية." },
+          { code: "OG6", text: "تتكامل أدوار الأقسام الإدارية والرقابية داخل الفرع لتحقيق التنسيق الفعال مع السلطة المحلية وإدارة المحافظة." }
+        ]
+      },
+      {
+        title: "البُعد الثالث: جودة الخدمات المقدمة (Service Quality)",
+        desc: "يقيس هذا البُعد مستوى سرعة ودقة وموثوقية الخدمات التي يقدمها فرع مكتب الصناعة والتجارة بمديرية المعافر للتجار والمستثمرين والمواطنين المستفيدين وسهولة الحصول عليها.",
+        items: [
+          { code: "SQ1", text: "تتسم الخدمات والمعاملات التي يقدمها الفرع للتجار والمستثمرين بالدقة والموثوقية وخلوها من التعقيد." },
+          { code: "SQ2", text: "يحصل المراجعون والمستفيدون على المعلومات والنماذج اللازمة لإنجاز معاملاتهم بوضوح ويسر." },
+          { code: "SQ3", text: "يلتزم موظفو الفرع بإنجاز معاملات المراجعين في المواعيد المحددة دون الحاجة إلى تكرار المراجعة." },
+          { code: "SQ4", text: "يتعامل موظفو ومفتشو الفرع بلباقة ومهنية عالية مع التجار والمواطنين المستفيدين من خدمات المكتب." },
+          { code: "SQ5", text: "تُعالج شكاوى وبلاغات المستهلكين والتجار بجدية وسرعة بما يعزز رضا المجتمع المحلي عن أداء الفرع." },
+          { code: "SQ6", text: "يشهد مستوى الخدمات الإدارية والرقابية المقدمة في الفرع تحسناً ملموساً بفضل تحديث أساليب العمل." }
+        ]
+      },
+      {
+        title: "البُعد الرابع: الشفافية والمساءلة (Transparency & Accountability)",
+        desc: "يقيس هذا البُعد درجة وضوح إجراءات المعاملات والرقابة والمخالفات في فرع مكتب الصناعة والتجارة بمديرية المعافر، وإمكانية تتبع المعاملات ومراجعتها إدارياً وفق اللوائح المعتمدة.",
+        items: [
+          { code: "TA1", text: "تُعلن وتُوضَّح إجراءات استخراج السجلات والتراخيص والرسوم القانونية المقررة أمام جميع المتعاملين بشفافية." },
+          { code: "TA2", text: "تُطبق معايير الرقابة وضبط المخالفات التجارية بعدالة وموضوعية على جميع المنشآت دون استثناء أو تقدير شخصي." },
+          { code: "TA3", text: "يُتيح نظام التوثيق في الفرع إمكانية تتبع مسار المعاملات والمحاضر وتحديد المسؤولية الإدارية عن كل إجراء." },
+          { code: "TA4", text: "تُحفظ سجلات الضبط والمخالفات والتسويات بطريقة موثقة تسهل مراجعتها وتدقيقها من الجهات الرقابية المختصة." },
+          { code: "TA5", text: "يقلل الاعتماد على السجلات والنماذج الرقمية من فرص التلاعب أو فقدان الوثائق الرسمية في الفرع." },
+          { code: "TA6", text: "يخضع أداء العاملين والمفتشين في الفرع لآليات متابعة وتقييم دوري واضحة تعزز الانضباط والمساءلة الوظيفية." }
+        ]
+      }
+    ]
+  }
+];
+
+const likertChoices = [
+  { val: 5, label: "موافق بشدة (5)" },
+  { val: 4, label: "موافق (4)" },
+  { val: 3, label: "محايد (3)" },
+  { val: 2, label: "غير موافق (2)" },
+  { val: 1, label: "غير موافق بشدة (1)" }
+];
+
+const dynamicContainer = document.getElementById("dynamic-sections");
+const allQuestionNames = ["age", "qualification", "experience", "job_title", "computer_literacy", "gender"];
+
+surveyData.forEach(sec => {
+  const secCard = document.createElement("div");
+  secCard.className = "card";
+  secCard.innerHTML = `<h2 class="section-title">${sec.sectionTitle}</h2>
+    <div class="likert-legend">
+      <span>مفتاح الإجابة (مقياس ليكرت الخماسي):</span>
+      <span>موافق بشدة = 5</span>
+      <span>موافق = 4</span>
+      <span>محايد = 3</span>
+      <span>غير موافق = 2</span>
+      <span>غير موافق بشدة = 1</span>
+    </div>`;
+
+  sec.dimensions.forEach(dim => {
+    const dimBlock = document.createElement("div");
+    dimBlock.style.marginBottom = "24px";
+    dimBlock.innerHTML = `<div class="dim-header"><h3>${dim.title}</h3><p>${dim.desc}</p></div>`;
+
+    dim.items.forEach(item => {
+      allQuestionNames.push(item.code);
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.setAttribute("data-q", item.code);
+
+      let optionsHtml = "";
+      likertChoices.forEach(ch => {
+        optionsHtml += `<label class="likert-btn">
+          <input type="radio" name="${item.code}" value="${ch.val}">
+          <span>${ch.label}</span>
+        </label>`;
+      });
+
+      row.innerHTML = `<span class="item-text"><span class="item-code">${item.code}</span>${item.text}<span class="req">*</span></span>
+        <div class="likert-options">${optionsHtml}</div>`;
+      dimBlock.appendChild(row);
+    });
+
+    secCard.appendChild(dimBlock);
+  });
+
+  dynamicContainer.appendChild(secCard);
+});
+
+const STORAGE_KEY = "taiz_emba_cloud_survey_backup_v1";
+
+function updateProgress() {
+  let answered = 0;
+  allQuestionNames.forEach(name => {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    if (checked) {
+      answered++;
+      const el = document.querySelector(`[data-q="${name}"]`);
+      if (el) el.classList.remove("unanswered");
+    }
+  });
+  const total = allQuestionNames.length;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById("progressLabel").textContent = `نسبة الإنجاز: ${pct}% (${answered} / ${total})`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+document.getElementById("surveyForm").addEventListener("change", updateProgress);
+
+function getSavedResponses() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function updateSavedCount() {
+  const list = getSavedResponses();
+  document.getElementById("savedCountInfo").innerHTML = `الاستجابات المرسلة من هذا الجهاز: <strong>${list.length}</strong>`;
+}
+
+function showStatus(msg, type) {
+  const box = document.getElementById("statusBox");
+  box.textContent = msg;
+  box.className = `status-box ${type}`;
+}
+
+async function submitSurvey() {
+  let firstMissing = null;
+  let missingCount = 0;
+  const record = { timestamp: new Date().toISOString() };
+
+  allQuestionNames.forEach(name => {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    const el = document.querySelector(`[data-q="${name}"]`);
+    if (!checked) {
+      missingCount++;
+      if (el) el.classList.add("unanswered");
+      if (!firstMissing) firstMissing = el;
+    } else {
+      if (el) el.classList.remove("unanswered");
+      record[name] = checked.value;
+    }
+  });
+
+  if (missingCount > 0) {
+    showStatus(`يرجى الإجابة على جميع الفقرات المطلوبة. تبقى (${missingCount}) فقرة غير مجابة.`, "error");
+    if (firstMissing) firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const responses = getSavedResponses();
+  responses.push(record);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+  updateSavedCount();
+
+  if (!CLOUD_ENDPOINT_URL || CLOUD_ENDPOINT_URL.trim() === "") {
+    showStatus("تم حفظ الاستجابة محلياً كنسخة احتياطية. لإرسال الردود تلقائياً إلى Google Sheets عبر الرابط السحابي، يرجى وضع رابط Apps Script في المتغير CLOUD_ENDPOINT_URL.", "success");
+    return;
+  }
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "جاري الإرسال إلى السحابة...";
+
+  try {
+    await fetch(CLOUD_ENDPOINT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(record)
+    });
+    showStatus("تم إرسال استجابتك وتسجيلها بنجاح في قاعدة البيانات السحابية. نشكر مشاركتك!", "success");
+    document.getElementById("surveyForm").reset();
+    updateProgress();
+  } catch (err) {
+    showStatus("تعذر الاتصال بالسحابة حالياً، ولكن تم حفظ الاستجابة محلياً في جهازك لتصديرها لاحقاً.", "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "إرسال الاستجابة إلى السجل السحابي";
+  }
+}
+
+function resetFormOnly() {
+  document.getElementById("surveyForm").reset();
+  document.querySelectorAll(".unanswered").forEach(el => el.classList.remove("unanswered"));
+  document.getElementById("statusBox").className = "status-box";
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function exportCSV() {
+  const responses = getSavedResponses();
+  if (responses.length === 0) {
+    showStatus("لا توجد استجابات محفوظة لتصديرها.", "error");
+    return;
+  }
+  const headers = ["timestamp", ...allQuestionNames];
+  const csvRows = [headers.join(",")];
+  responses.forEach(r => {
+    const row = headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`);
+    csvRows.push(row.join(","));
+  });
+  const csvContent = "\uFEFF" + csvRows.join("\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "استجابات_التحول_الرقمي_المعافر.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+updateSavedCount();
+</script>
+</body>
+</html>
